@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff7b54" />
+  <title>Celengan Anak - Multi Profil (3 Anak)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #fff9f2;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #ff7b54;
+      --accent-soft: #fff0ea;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --border: #f1e5d8;
+      --shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fff6ea 0%, #fffdf9 100%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .parent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .parent-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      flex: 1 1 220px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .child-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .child-tab {
+      background: #fffaf4;
+      border: 2px solid #f1e5d8;
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .child-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(255, 123, 84, 0.16);
+    }
+
+    .child-avatar {
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .child-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .child-mini-bal {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .goal-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .goal-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .goal-target {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #fffaf4;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .progress-wrap {
+      background: #f1f5f9;
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .goal-celebration {
+      margin-top: 12px;
+      background: var(--green-soft);
+      color: #14532d;
+      border: 1px solid #86efac;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 12px 6px;
+      font-size: 0.88rem;
+      border-radius: 14px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fffaf4;
+      border: 1px solid var(--border);
+    }
+
+    .tx-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .tx-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tx-amt {
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .tx-amt.plus {
+      color: var(--green);
+    }
+
+    .tx-amt.minus {
+      color: var(--red);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 18px 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    @media (max-width: 480px) {
+      .quick-amounts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card parent-bar">
+      <div class="parent-status" id="parentStatusText">
+        Mode Anak aktif. PIN Orang Tua default: 1234
+      </div>
+      <div class="btn-group" id="parentActions">
+        <button type="button" class="btn-secondary" id="btnToggleParent">Mode Orang Tua</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Pilih Celengan Anak</div>
+      <div class="section-sub">Sentuh kartu nama untuk melihat celengan masing-masing anak (3 profil).</div>
+      <div class="child-switcher" id="childSwitcher"></div>
+    </div>
+
+    <div class="card" id="activeProfileCard">
+      <div class="hero-top">
+        <div class="hero-identity">
+          <div class="hero-badge" id="heroAvatar">🧒</div>
+          <div>
+            <div class="goal-label" id="heroChildLabel">Celengan Anak 1 - Target Impian</div>
+            <div class="goal-name" id="heroGoalName">Sepeda Baru</div>
+            <div class="goal-target" id="heroTargetText">Target: Rp 500.000</div>
+          </div>
+        </div>
+        <button type="button" class="btn-soft" id="btnEditProfile">Atur Profil &amp; Target</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Tabungan Terkumpul</div>
+          <div class="stat-value" id="statBalance">Rp 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sisa Menuju Target</div>
+          <div class="stat-value" id="statRemaining">Rp 500.000</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressQuote">Semangat menabung! Langkah pertama sudah dimulai.</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="goal-celebration" id="goalCelebration">
+        Horeee! Target tabungan sudah tercapai! Diskusikan dengan Ayah/Bunda untuk target berikutnya.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Nabung Yuk!</div>
+      <div class="section-sub">Pilih nominal cepat atau tulis jumlah tabungan dan catatan sendiri.</div>
+
+      <div class="quick-amounts">
+        <button type="button" class="quick-btn" data-quick="5000">+ Rp 5.000</button>
+        <button type="button" class="quick-btn" data-quick="10000">+ Rp 10.000</button>
+        <button type="button" class="quick-btn" data-quick="20000">+ Rp 20.000</button>
+        <button type="button" class="quick-btn" data-quick="50000">+ Rp 50.000</button>
+      </div>
+
+      <form class="form-row" id="depositForm">
+        <div class="input-pair">
+          <div>
+            <label class="field-label" for="amountInput">Nominal (Rp)</label>
+            <input type="number" id="amountInput" min="100" step="100" placeholder="Contoh: 15000" required />
+          </div>
+          <div>
+            <label class="field-label" for="noteInput">Catatan (opsional)</label>
+            <input type="text" id="noteInput" maxlength="40" placeholder="Contoh: Uang jajan sisa" />
+          </div>
+        </div>
+        <button type="submit" class="btn-green">Simpan Tabungan</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Riwayat Tabungan</div>
+      <div class="section-sub" id="historySubtitle">Catatan transaksi anak aktif</div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <div class="modal-title" id="pinModalTitle">Masukkan PIN Orang Tua</div>
+      <div class="section-sub" style="margin-bottom:0;" id="pinModalDesc">
+        PIN standar adalah 1234. Anda bisa menggantinya setelah masuk Mode Orang Tua.
+      </div>
+      <div>
+        <label class="field-label" for="pinInput">PIN (4-6 angka)</label>
+        <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="1234" />
+      </div>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" id="btnCancelPin">Batal</button>
+        <button type="button" class="btn-primary" id="btnConfirmPin">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-title">Atur Profil &amp; Target Anak</div>
+      <div>
+        <label class="field-label" for="editChildName">Nama Anak</label>
+        <input type="text" id="editChildName" maxlength="20" required />
+      </div>
+      <div class="input-pair">
+        <div>
+          <label class="field-label" for="editChildAvatar">Avatar</label>
+          <select id="editChildAvatar">
+            <option value="🧒">🧒 Anak 1</option>
+            <option value="👧">👧 Anak 2</option>
+            <option value="👦">👦 Anak 3</option>
+            <option value="🦊">🦊 Rubah</option>
+            <option value="🐼">🐼 Panda</option>
+            <option value="🦄">🦄 Unicorn</option>
+            <option value="🚀">🚀 Roket</option>
+            <option value="⭐">⭐ Bintang</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="editChildColor">Warna Tema</label>
+          <select id="editChildColor">
+            <option value="#ff7b54">Oranye Ceria</option>
+            <option value="#0ea5e9">Biru Langit</option>
+            <option value="#8b5cf6">Ungu Manis</option>
+            <option value="#ec4899">Merah Muda</option>
+            <option value="#10b981">Hijau Segar</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-pair">
+        <div>
+          <label class="field-label" for="editGoalName">Nama Target Impian</label>
+          <input type="text" id="editGoalName" maxlength="30" required />
+        </div>
+        <div>
+          <label class="field-label" for="editGoalTarget">Target Tabungan (Rp)</label>
+          <input type="number" id="editGoalTarget" min="1000" step="500" required />
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="editParentPin">PIN Orang Tua Baru (opsional)</label>
+        <input type="text" id="editParentPin" inputmode="numeric" maxlength="6" placeholder="Biarkan kosong jika tetap" />
+      </div>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" id="btnCancelProfile">Batal</button>
+        <button type="button" class="btn-primary" id="btnSaveProfile">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="withdrawModal">
+    <div class="modal-card">
+      <div class="modal-title">Tarik Tabungan (Mode Orang Tua)</div>
+      <div>
+        <label class="field-label" for="withdrawAmount">Jumlah Penarikan (Rp)</label>
+        <input type="number" id="withdrawAmount" min="100" step="100" required />
+      </div>
+      <div>
+        <label class="field-label" for="withdrawNote">Keperluan Penarikan</label>
+        <input type="text" id="withdrawNote" maxlength="40" placeholder="Contoh: Beli sepeda" />
+      </div>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" id="btnCancelWithdraw">Batal</button>
+        <button type="button" class="btn-red" id="btnConfirmWithdraw">Tarik Dana</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "celengan_anak_3profil_v1";
+
+    const DEFAULT_STATE = {
+      activeChildId: "child-1",
+      parentPin: "1234",
+      isParentUnlocked: false,
+      children: {
+        "child-1": {
+          id: "child-1",
+          slotLabel: "Anak 1",
+          name: "Anak 1",
+          avatar: "🧒",
+          color: "#ff7b54",
+          goalName: "Sepeda Baru",
+          targetAmount: 500000,
+          balance: 0,
+          transactions: []
+        },
+        "child-2": {
+          id: "child-2",
+          slotLabel: "Anak 2",
+          name: "Anak 2",
+          avatar: "👧",
+          color: "#0ea5e9",
+          goalName: "Mainan Edukasi",
+          targetAmount: 300000,
+          balance: 0,
+          transactions: []
+        },
+        "child-3": {
+          id: "child-3",
+          slotLabel: "Anak 3",
+          name: "Anak 3",
+          avatar: "👦",
+          color: "#8b5cf6",
+          goalName: "Buku Cerita",
+          targetAmount: 200000,
+          balance: 0,
+          transactions: []
+        }
+      }
+    };
+
+    let state = loadState();
+    let pendingPinCallback = null;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        base.activeChildId = parsed.activeChildId && base.children[parsed.activeChildId]
+          ? parsed.activeChildId
+          : "child-1";
+        base.parentPin = String(parsed.parentPin || "1234");
+        base.isParentUnlocked = Boolean(parsed.isParentUnlocked);
+
+        ["child-1", "child-2", "child-3"].forEach((id) => {
+          if (parsed.children && parsed.children[id]) {
+            base.children[id] = {
+              ...base.children[id],
+              ...parsed.children[id],
+              id,
+              targetAmount: Math.max(1000, Number(parsed.children[id].targetAmount) || base.children[id].targetAmount),
+              balance: Math.max(0, Number(parsed.children[id].balance) || 0),
+              transactions: Array.isArray(parsed.children[id].transactions) ? parsed.children[id].transactions : []
+            };
+          }
+        });
+        return base;
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Math.max(0, Math.round(Number(num) || 0)).toLocaleString("id-ID");
+    }
+
+    function formatNow() {
+      return new Date().toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getActiveChild() {
+      return state.children[state.activeChildId] || state.children["child-1"];
+    }
+
+    function applyAccentColor(hex) {
+      const color = hex || "#ff7b54";
+      document.documentElement.style.setProperty("--accent", color);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", color);
+    }
+
+    function requireParent(onSuccess) {
+      if (state.isParentUnlocked) {
+        onSuccess();
+        return;
+      }
+      pendingPinCallback = onSuccess;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+
+    function renderAll() {
+      const child = getActiveChild();
+      applyAccentColor(child.color);
+
+      const parentStatus = document.getElementById("parentStatusText");
+      const parentActions = document.getElementById("parentActions");
+
+      if (state.isParentUnlocked) {
+        parentStatus.textContent = "Mode Orang Tua aktif: Anda bisa mengatur profil 3 anak, menarik tabungan, atau mereset data.";
+        parentActions.innerHTML = `
+          <button type="button" class="btn-soft" id="btnOpenWithdraw">Tarik Tabungan</button>
+          <button type="button" class="btn-red" id="btnResetChild">Reset Anak Ini</button>
+          <button type="button" class="btn-secondary" id="btnLockParent">Kunci Lagi</button>
+        `;
+        document.getElementById("btnOpenWithdraw").addEventListener("click", openWithdrawModal);
+        document.getElementById("btnResetChild").addEventListener("click", resetActiveChild);
+        document.getElementById("btnLockParent").addEventListener("click", () => {
+          state.isParentUnlocked = false;
+          saveState();
+          renderAll();
+        });
+      } else {
+        parentStatus.textContent = "Mode Anak aktif. PIN Orang Tua default: 1234";
+        parentActions.innerHTML = `
+          <button type="button" class="btn-secondary" id="btnToggleParent">Mode Orang Tua</button>
+        `;
+        document.getElementById("btnToggleParent").addEventListener("click", () => {
+          requireParent(() => renderAll());
+        });
+      }
+
+      const switcher = document.getElementById("childSwitcher");
+      switcher.innerHTML = "";
+      ["child-1", "child-2", "child-3"].forEach((id) => {
+        const c = state.children[id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "child-tab" + (id === child.id ? " active" : "");
+        btn.innerHTML = `
+          <span class="child-avatar">${escapeHtml(c.avatar)}</span>
+          <span class="child-name">${escapeHtml(c.name)}</span>
+          <span class="child-mini-bal">${formatRupiah(c.balance)}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeChildId = id;
+          saveState();
+          renderAll();
+        });
+        switcher.appendChild(btn);
+      });
+
+      document.getElementById("heroAvatar").textContent = child.avatar;
+      document.getElementById("heroChildLabel").textContent = `Celengan ${child.slotLabel} - Target Impian`;
+      document.getElementById("heroGoalName").textContent = child.goalName;
+      document.getElementById("heroTargetText").textContent = `Target: ${formatRupiah(child.targetAmount)}`;
+
+      const remaining = Math.max(0, child.targetAmount - child.balance);
+      const pct = Math.min(100, Math.round((child.balance / Math.max(1, child.targetAmount)) * 100));
+
+      document.getElementById("statBalance").textContent = formatRupiah(child.balance);
+      document.getElementById("statRemaining").textContent = formatRupiah(remaining);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+
+      let quote = "Semangat menabung! Langkah pertama sudah dimulai.";
+      if (pct >= 100) quote = "Target tercapai! Hebat sekali!";
+      else if (pct >= 75) quote = "Hampir sampai! Sedikit lagi tercapai!";
+      else if (pct >= 40) quote = "Keren! Tabunganmu makin bertumbuh!";
+      else if (pct > 0) quote = "Bagus sekali! Terus konsisten ya!";
+      document.getElementById("progressQuote").textContent = quote;
+
+      const celebration = document.getElementById("goalCelebration");
+      celebration.style.display = child.balance >= child.targetAmount ? "block" : "none";
+
+      document.getElementById("historySubtitle").textContent = `Catatan transaksi ${child.name}`;
+      const historyList = document.getElementById("historyList");
+      if (!child.transactions.length) {
+        historyList.innerHTML = `<div class="empty-state">Belum ada catatan tabungan untuk ${escapeHtml(child.name)}.</div>`;
+      } else {
+        historyList.innerHTML = child.transactions.map((tx) => {
+          const isPlus = tx.type === "deposit";
+          return `
+            <div class="tx-item">
+              <div>
+                <div class="tx-title">${escapeHtml(tx.note || (isPlus ? "Setoran Tabungan" : "Penarikan Tabungan"))}</div>
+                <div class="tx-date">${escapeHtml(tx.date)}</div>
+              </div>
+              <div class="tx-amt ${isPlus ? "plus" : "minus"}">
+                ${isPlus ? "+" : "-"} ${formatRupiah(tx.amount)}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addDeposit(amount, note) {
+      const cleanAmt = Math.round(Number(amount) || 0);
+      if (cleanAmt < 100) return;
+      const child = getActiveChild();
+      child.balance += cleanAmt;
+      child.transactions.unshift({
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        type: "deposit",
+        amount: cleanAmt,
+        note: (note || "").trim() || "Setoran Tabungan",
+        date: formatNow()
+      });
+      saveState();
+      renderAll();
+    }
+
+    function openWithdrawModal() {
+      const child = getActiveChild();
+      document.getElementById("withdrawAmount").value = "";
+      document.getElementById("withdrawAmount").max = String(child.balance);
+      document.getElementById("withdrawNote").value = "";
+      document.getElementById("withdrawModal").classList.add("open");
+    }
+
+    function resetActiveChild() {
+      const child = getActiveChild();
+      if (!confirm(`Reset saldo dan riwayat tabungan untuk ${child.name}?`)) return;
+      child.balance = 0;
+      child.transactions = [];
+      saveState();
+      renderAll();
+    }
+
+    document.querySelectorAll(".quick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = Number(btn.getAttribute("data-quick"));
+        const note = document.getElementById("noteInput").value.trim() || "Tabungan Cepat";
+        addDeposit(amt, note);
+      });
+    });
+
+    document.getElementById("depositForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const amountInput = document.getElementById("amountInput");
+      const noteInput = document.getElementById("noteInput");
+      const amt = Number(amountInput.value);
+      if (!amt || amt < 100) return;
+      addDeposit(amt, noteInput.value.trim());
+      amountInput.value = "";
+      noteInput.value = "";
+    });
+
+    document.getElementById("btnEditProfile").addEventListener("click", () => {
+      requireParent(() => {
+        const child = getActiveChild();
+        document.getElementById("editChildName").value = child.name;
+        document.getElementById("editChildAvatar").value = child.avatar;
+        document.getElementById("editChildColor").value = child.color;
+        document.getElementById("editGoalName").value = child.goalName;
+        document.getElementById("editGoalTarget").value = child.targetAmount;
+        document.getElementById("editParentPin").value = "";
+        document.getElementById("profileModal").classList.add("open");
+      });
+    });
+
+    document.getElementById("btnCancelProfile").addEventListener("click", () => {
+      document.getElementById("profileModal").classList.remove("open");
+    });
+
+    document.getElementById("btnSaveProfile").addEventListener("click", () => {
+      const child = getActiveChild();
+      const newName = document.getElementById("editChildName").value.trim();
+      const newGoal = document.getElementById("editGoalName").value.trim();
+      const newTarget = Math.max(1000, Math.round(Number(document.getElementById("editGoalTarget").value) || 100000));
+      const newPin = document.getElementById("editParentPin").value.trim();
+
+      if (newName) child.name = newName;
+      child.avatar = document.getElementById("editChildAvatar").value;
+      child.color = document.getElementById("editChildColor").value;
+      if (newGoal) child.goalName = newGoal;
+      child.targetAmount = newTarget;
+
+      if (newPin && /^\d{4,6}$/.test(newPin)) {
+        state.parentPin = newPin;
+      }
+
+      document.getElementById("profileModal").classList.remove("open");
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("btnCancelPin").addEventListener("click", () => {
+      pendingPinCallback = null;
+      document.getElementById("pinModal").classList.remove("open");
+    });
+
+    document.getElementById("btnConfirmPin").addEventListener("click", () => {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === state.parentPin) {
+        state.isParentUnlocked = true;
+        document.getElementById("pinModal").classList.remove("open");
+        const cb = pendingPinCallback;
+        pendingPinCallback = null;
+        saveState();
+        if (cb) cb();
+        else renderAll();
+      } else {
+        alert("PIN Orang Tua salah. Coba lagi (default: 1234).");
+      }
+    });
+
+    document.getElementById("btnCancelWithdraw").addEventListener("click", () => {
+      document.getElementById("withdrawModal").classList.remove("open");
+    });
+
+    document.getElementById("btnConfirmWithdraw").addEventListener("click", () => {
+      const child = getActiveChild();
+      const amt = Math.round(Number(document.getElementById("withdrawAmount").value) || 0);
+      const note = document.getElementById("withdrawNote").value.trim() || "Penarikan Tabungan";
+      if (amt < 100) return;
+      if (amt > child.balance) {
+        alert("Saldo tidak mencukupi untuk ditarik.");
+        return;
+      }
+      child.balance -= amt;
+      child.transactions.unshift({
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        type: "withdraw",
+        amount: amt,
+        note,
+        date: formatNow()
+      });
+      document.getElementById("withdrawModal").classList.remove("open");
+      saveState();
+      renderAll();
+    });
+
+    renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
